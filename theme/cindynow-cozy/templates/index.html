@@ -1,0 +1,61 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"cozy-archive-wrap","layout":{"type":"constrained"}} -->
+<main class="wp-block-group cozy-archive-wrap">
+	<!-- wp:group {"className":"cozy-archive-header","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group cozy-archive-header">
+		<!-- wp:heading {"level":1,"textAlign":"center"} -->
+		<h1 class="wp-block-heading has-text-align-center">Journal &amp; Stories</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"align":"center","className":"cozy-archive-desc"} -->
+		<p class="has-text-align-center cozy-archive-desc">Warm living ideas, styling notes, and updates from our shop.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template {"className":"cozy-post-grid","layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:group {"className":"cozy-post-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group cozy-post-card">
+				<!-- wp:post-featured-image {"isLink":true} /-->
+				<!-- wp:group {"className":"cozy-post-card-body","layout":{"type":"default"}} -->
+				<div class="wp-block-group cozy-post-card-body">
+					<!-- wp:group {"className":"cozy-post-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+					<div class="wp-block-group cozy-post-meta">
+						<!-- wp:post-terms {"term":"category"} /-->
+						<!-- wp:post-date /-->
+					</div>
+					<!-- /wp:group -->
+					<!-- wp:post-title {"isLink":true,"level":3} /-->
+					<!-- wp:post-excerpt {"excerptLength":22} /-->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"className":"cozy-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:group {"className":"cozy-empty-shop-card","layout":{"type":"constrained"}} -->
+			<div class="wp-block-group cozy-empty-shop-card">
+				<!-- wp:heading {"level":3,"textAlign":"center"} -->
+				<h3 class="wp-block-heading has-text-align-center">No posts yet</h3>
+				<!-- /wp:heading -->
+				<!-- wp:paragraph {"align":"center"} -->
+				<p class="has-text-align-center">New stories and guides will appear here once published.</p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

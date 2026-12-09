@@ -1,0 +1,9 @@
+# Ignore built release archives (upload them to GitHub Releases instead)
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
