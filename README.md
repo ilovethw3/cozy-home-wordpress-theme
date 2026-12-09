@@ -1,40 +1,79 @@
-# Cindynow 温馨家居小物风 WordPress 独立站
+# Cozy Home Storefront — 温馨家居风 WordPress 独立主题 & 三语插件
 
-本目录保存了温馨家居风 WordPress **通用独立块主题**（含可直接上传发布的 `.zip` 安装包）及配套多语言独立插件源码，方便随时维护、发布到任意 WordPress 站点或迁移。
+一套面向家居小物、礼品与生活方式独立站的 **WordPress 通用独立块主题（v2.0.0）**，以及配套的 **轻量三语切换独立插件（英文 EN / 西班牙语 ES / 简体中文）**。
+
+![Cozy Home Storefront 主题预览](theme/cindynow-cozy/screenshot.png)
+
+---
+
+## 核心特性
+
+### 1. 通用独立块主题（`theme/cindynow-cozy/`）
+- **100% 独立运行，无需父主题**：可直接上传安装到任意 WordPress 6.4+ 站点并一键启用。
+- **温馨暖调设计系统**：内置暖奶油、燕麦、陶土橘、胡桃棕、鼠尾草绿配色方案，以及 `Fraunces` + `Plus Jakarta Sans` 字体排版。
+- **开箱即用的完整首页与 9 个区块样板**：内置首屏海报、四项信任保障条、四格分类展示、精选商品区、品牌故事、常见问题折叠（FAQ）、底部行动号召横幅与四栏动态页脚，并自带示范高清配图。
+- **深度适配 WooCommerce**：平衡 3 列商品网格、迷你购物车抽屉、购物车/结账页暖调美化、商品相册放大镜/灯箱/轮播，以及后台可视化自定义的 **商品买家保障条**；未安装 WooCommerce 时也会自动展示友好的引导卡片，绝不报错或露出乱码。
+- **完整整站页面模板**：涵盖首页（`home`）、文章列表（`index`）、单篇文章（`single`）、标准页面（`page`）、全宽无标题页（`page-no-title`）、分类归档（`archive`）、搜索结果（`search`）与 404 页面。
+
+### 2. 轻量三语独立插件（`plugins/cindynow-multilang/`）
+- **三语自由切换，不影响后台语言**：访客可在 **英文（EN）/ 西班牙语（ES）/ 简体中文（中文）** 之间自由切换，管理员后台始终保持你自己的语言不受影响。
+- **同一商品共用一份库存**：无需把商品复制多份，不拖慢网站、库存永不冲突。
+- **兼容任意 WordPress 主题**：有 WooCommerce 迷你购物车时自动排在购物车旁；没有时自动在页面右下角显示悬浮地球仪按钮，也支持用短代码 `[cindynow_lang_switcher]` 任意摆放。
+- **零代码后台管理翻译**：
+  - 编辑任意 **商品 / 页面 / 文章** 时，编辑器下方自带“多语言翻译（西班牙语 / 简体中文）”输入框；
+  - 后台 **设置 → 多语言翻译** 内置“自定义短语对照表”，修改公告栏、页脚或换到其他主题时，填词保存即可实时生效。
+
+---
 
 ## 目录结构
 
-- `theme/cindynow-cozy/`：温馨家居小物风**通用独立块主题**源码（v2.0.0，**无需任何父主题**，可独立安装到任意 WordPress 站点，兼容 `WooCommerce`）
-  - `screenshot.png`：标准 `1200×900` 主题封面预览图
-  - `theme.json`：全局配色（暖奶油、燕麦、陶土橘、胡桃棕、鼠尾草绿）、字体排版与模板声明
-  - `style.css`：首页、商品列表、商品详情、购物车、结账页、博客、搜索、404 及移动端样式
-  - `functions.php`：主题功能、字体加载、区块样板分类、后台自定义买家保障设置与安全商品短代码
-  - `parts/header.html` & `parts/footer.html`：通用顶部公告栏 + 自适应导航栏 + 迷你购物车 & 动态站名四栏页脚
-  - `templates/`：完整整站页面模板（`home`、`index`、`page`、`page-no-title`、`single`、`archive`、`search`、`404`）
-  - `patterns/`：9 个内置可视化区块样板（完整首页 + 首屏、信任条、分类展示、精选商品、品牌故事、FAQ、行动号召、通用页脚）
-  - `assets/images/`：主题内置示范高清配图
-  - `readme.txt`：WordPress 标准主题发布说明文档
-- `theme/cindynow-cozy.zip`：可直接上传到任意 WordPress 后台（**外观 → 主题 → 添加新主题 → 上传主题**）安装的独立主题成品压缩包
-- `plugins/cindynow-multilang/`：通用轻量三语独立插件源码（v2.0.0，支持 **英文 EN / 西班牙语 ES / 简体中文 中文** 自由切换，兼容任意 WordPress 主题与 WooCommerce 购物车/结账页，不影响中文后台；新增后台 **设置 → 多语言翻译** 自定义短语对照表）
-- `plugins/cindynow-multilang.zip`：可直接上传到任意 WordPress 后台（**插件 → 安装新插件 → 上传插件**）安装的独立多语言插件成品压缩包
+```text
+.
+├── theme/
+│   └── cindynow-cozy/              # Cozy Home Storefront 独立块主题源码（v2.0.0）
+│       ├── screenshot.png          # 1200×900 主题封面预览图
+│       ├── style.css               # 整站及 WooCommerce / 移动端样式
+│       ├── theme.json              # 全局配色、字号阶梯、字体与模板注册
+│       ├── functions.php           # 主题初始化、区块样板分类、Customizer 保障设置与短代码
+│       ├── parts/                  # 通用页头（header.html）与动态页脚（footer.html）
+│       ├── templates/              # home / index / page / page-no-title / single / archive / search / 404
+│       ├── patterns/               # 9 个可复用可视化区块样板
+│       ├── assets/images/          # 内置示范高清配图
+│       └── readme.txt              # WordPress 标准主题说明文档
+└── plugins/
+    └── cindynow-multilang/         # Cozy Multi-Language 通用三语插件源码（v2.0.0）
+        ├── cindynow-multilang.php  # 插件主程序与后台自定义短语设置页
+        ├── includes/translations.php # 内置三语词典（已完整对齐独立主题 v2.0.0）
+        ├── assets/switcher.css     # 地球仪语言切换器样式
+        └── readme.txt              # WordPress 标准插件说明文档
+```
 
-## 日常在中文后台怎么管理（不用懂代码）
+---
 
-登录后台：`https://cindynow.com/wp-admin/`（管理员账号已切换为**简体中文界面**，国外客户访问前台依然是**纯英文**）。
+## 快速安装指南（不用懂代码）
 
-1. **上架/修改商品**
-   - 左侧菜单点击 **产品 → 所有产品**（或 **添加新产品**）
-   - 修改商品名称、英文描述、美元价格（USD）、库存，右侧替换“产品图像”即可。
-2. **查看订单**
-   - 左侧菜单点击 **WooCommerce → 订单**，可以查看所有客户的购物车下单记录、收货地址和金额。
-3. **修改顶部公告栏或导航**
-   - 左侧菜单点击 **外观 → 编辑器**，点击顶部公告栏文字或导航栏即可直接可视化编辑。
-4. **多语言管理（英文 / 西班牙语 / 简体中文）**
-   - 专属插件 **Cindynow Multi-Language (EN / ES / 中文)** 已安装在后台 **插件 → 已安装的插件** 中，可随时一键启用或停用，且更换主题不会丢失翻译。
-   - 前台右上角带有 **地球仪语言切换按钮（EN / ES / 中文）**，切换后整站首页、商品、分类、购物车、结账页全部自动同步。
-   - 编辑任意商品或页面时，下方自带“**多语言翻译（西班牙语 / 简体中文）**”输入框，可以直接微调某件商品的翻译；以后上架新商品也可以直接喊 AI 帮你一键生成三语精翻。
-5. **正式接入收款（如 PayPal）**
-   - 准备好企业版 PayPal 账号后，在左侧 **插件 → 安装新插件** 搜索安装 **WooCommerce PayPal Payments**；
-   - 进入 **WooCommerce → 设置 → 付款**，关闭当前的演示结账方式（`Order Confirmation (Demo Checkout)`），开启并绑定 PayPal 即可开始正式收款。
-5. **随时恢复旧版备份**
-   - 改造前已在服务器 `/root/backups/cindynow-backup-20261126/` 完整备份了旧版主题与数据库 `db.sql`。
+### 第一步：安装独立主题
+1. 从本仓库右侧 **Releases** 下载 `cindynow-cozy.zip`（或将 `theme/cindynow-cozy/` 文件夹压缩为 `.zip`，确保解压顶层为 `cindynow-cozy/`）。
+2. 登录你的 WordPress 后台，进入 **外观 → 主题 → 添加新主题 → 上传主题**，上传并点击 **启用**。
+3. （可选）在 **插件 → 安装新插件** 中搜索安装免费的 **WooCommerce** 插件即可开启完整商城与结账功能。
+
+### 第二步：安装三语多语言插件（可选）
+1. 从 **Releases** 下载 `cindynow-multilang.zip`（或将 `plugins/cindynow-multilang/` 文件夹压缩为 `.zip`）。
+2. 在 WordPress 后台进入 **插件 → 安装新插件 → 上传插件**，上传并点击 **启用**。
+
+---
+
+## 日常可视化自定义（全后台操作）
+
+- **修改首页、公告栏、导航栏与页脚**：进入 **外观 → 编辑器**，直接点击任意文字或图片即可替换；编辑页面时点 `+` 号 → **样板 → Cozy Home Storefront** 可一键插入主题模块。
+- **修改商品详情页“买家保障提示”**：进入 **外观 → 自定义 → Storefront Product Perks**，可自由开关或修改 3 条保障文字。
+- **上架/管理商品与订单**：安装 WooCommerce 后，在 **产品 → 所有产品** 上架商品，在 **WooCommerce → 订单** 查看订单。
+- **自定义三语翻译**：
+  - 单个商品/页面/文章：编辑页下方直接填写“西班牙语 / 简体中文”输入框；
+  - 公共短语/公告栏/第三方主题文案：进入 **设置 → 多语言翻译**，在对照表中添加保存即可。
+
+---
+
+## 许可协议
+
+本项目主题与插件源码均采用 **GNU General Public License v2.0 or later（GPLv2+）** 协议开源。
