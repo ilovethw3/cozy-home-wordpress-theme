@@ -3,7 +3,7 @@ Theme Name: Cozy Home Storefront
 Theme URI: https://cindynow.com
 Author: Cindynow Studio
 Description: A warm, standalone WordPress block theme crafted for WooCommerce home goods, gifts, and lifestyle storefronts. Works independently with no parent theme required, featuring built-in storefront patterns, customizable buyer perks, and full translation readiness.
-Version: 2.0.0
+Version: 2.1.0
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -1420,4 +1420,169 @@ header.wp-block-template-part {
   background: var(--cozy-terracotta);
   border-color: var(--cozy-terracotta);
   color: #FFFDF9;
+}
+
+/* ---------- Curated Demo Product Showcase ---------- */
+.cozy-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.cozy-demo-card {
+  background: var(--cozy-ivory);
+  border: 1px solid var(--cozy-sand);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--cozy-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cozy-demo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cozy-shadow-hover);
+  border-color: #D5C3AE;
+}
+
+.cozy-demo-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--cozy-oat);
+}
+
+.cozy-demo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cozy-demo-card:hover .cozy-demo-media img {
+  transform: scale(1.04);
+}
+
+.cozy-demo-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: var(--cozy-sage);
+  color: #FFFDF9;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(56, 44, 37, 0.14);
+}
+
+.cozy-demo-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cozy-demo-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cozy-terracotta);
+  margin-bottom: 6px;
+}
+
+.cozy-demo-body h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--cozy-espresso);
+}
+
+.cozy-demo-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cozy-taupe);
+}
+
+.cozy-demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.cozy-demo-tags span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cozy-espresso);
+  background: var(--cozy-oat);
+  border: 1px solid var(--cozy-sand);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.cozy-demo-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--cozy-sand);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cozy-demo-price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cozy-terracotta);
+}
+
+.cozy-demo-foot .cozy-btn {
+  padding: 10px 20px;
+  font-size: 13.5px;
+}
+
+.cozy-demo-admin-hint {
+  margin-top: 26px;
+  padding: 14px 20px;
+  background: var(--cozy-ivory);
+  border: 1px dashed #D2C1AE;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--cozy-taupe);
+}
+
+.cozy-demo-admin-hint a {
+  color: var(--cozy-terracotta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cozy-demo-admin-hint a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .cozy-demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cozy-demo-grid {
+    grid-template-columns: 1fr;
+  }
 }

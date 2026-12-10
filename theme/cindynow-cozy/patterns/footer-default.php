@@ -33,7 +33,7 @@ $year        = date_i18n('Y');
 			<ul class="wp-block-list cozy-footer-links">
 				<li><a href="<?php echo esc_url($shop_url); ?>"><?php echo esc_html__('All Products', 'cindynow-cozy'); ?></a></li>
 				<li><a href="<?php echo esc_url(home_url('/product-category/photo-frames/')); ?>"><?php echo esc_html__('Photo Frames', 'cindynow-cozy'); ?></a></li>
-				<li><a href="<?php echo esc_url(home_url('/product-category/party-balloons/')); ?>"><?php echo esc_html__('Party & Balloons', 'cindynow-cozy'); ?></a></li>
+				<li><a href="<?php echo esc_url(home_url('/product-category/baby-nursery/')); ?>"><?php echo esc_html__('Baby & Nursery', 'cindynow-cozy'); ?></a></li>
 				<li><a href="<?php echo esc_url(home_url('/product-category/home-decor/')); ?>"><?php echo esc_html__('Home Decor', 'cindynow-cozy'); ?></a></li>
 				<li><a href="<?php echo esc_url(home_url('/product-category/cozy-storage/')); ?>"><?php echo esc_html__('Cozy Storage', 'cindynow-cozy'); ?></a></li>
 			</ul>

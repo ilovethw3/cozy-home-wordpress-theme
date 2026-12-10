@@ -3,7 +3,7 @@ Contributors: cindynowstudio
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: e-commerce, full-site-editing, block-patterns, custom-colors, wide-blocks, translation-ready
@@ -17,7 +17,7 @@ Cozy Home Storefront is an independent WordPress block theme designed around a c
 Key features:
 * Standalone block theme with full Site Editor support (Header, Footer, Home, Index, Single, Page, Full Width Page, Archive, Search, and 404 templates).
 * Seamless WooCommerce integration: balanced 3-column product grids, warm cart & checkout blocks, mini-cart styling, product gallery zoom/lightbox/slider, and customizable buyer reassurance perks.
-* 9 built-in block patterns under the "Cozy Home Storefront" category, including a complete storefront homepage with bundled demo imagery.
+* 10 built-in block patterns under the "Cozy Home Storefront" category, including a complete storefront homepage and a curated demo product showcase featuring the Quilted Insulated Wide-Neck Baby Bottle Sleeve.
 * Ready for translation (`Text Domain: cindynow-cozy`) and compatible with custom multi-language plugins.
 
 == Installation ==
@@ -29,6 +29,10 @@ Key features:
 5. Customize announcement text, navigation, footer, and homepage sections visually under Appearance -> Editor, and customize product page buyer perks under Appearance -> Customize -> Storefront Product Perks.
 
 == Changelog ==
+
+= 2.1.0 =
+* Added Baby & Nursery collection card with bespoke sunlit quilted insulated wide-neck baby bottle sleeve photography.
+* Added new Curated Product Showcase (Demo) block pattern and automatic 3-column demo showcase fallback when no WooCommerce products are published yet.
 
 = 2.0.0 =
 * Converted into a 100% standalone WordPress block theme (removed parent theme dependency).

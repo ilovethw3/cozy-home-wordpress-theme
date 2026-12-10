@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('COZY_HOME_VERSION', '2.0.0');
+define('COZY_HOME_VERSION', '2.1.0');
 
 /**
  * Core theme setup: translation support, block styles, editor styling, and WooCommerce features.
@@ -224,8 +224,88 @@ function cozy_home_get_shop_url() {
 }
 
 /**
- * Shortcode [cozy_featured_products]: renders WooCommerce products when available,
- * or a clean, helpful empty-state card on fresh installs without products/WooCommerce yet.
+ * Helper: render curated 3-column demo product showcase cards (shown when no WooCommerce
+ * products are published yet so fresh installs immediately look complete).
+ */
+function cozy_home_render_demo_products_grid($admin_notice_url = '', $admin_notice_cta = '') {
+    $shop_url   = cozy_home_get_shop_url();
+    $bottle_img = get_theme_file_uri('assets/images/product-bottle-sleeve.jpg');
+    $candle_img = get_theme_file_uri('assets/images/product-scented-candle.jpg');
+    $basket_img = get_theme_file_uri('assets/images/product-cotton-basket.jpg');
+
+    $items = array(
+        array(
+            'badge' => __('New Arrival', 'cindynow-cozy'),
+            'cat'   => __('Baby & Nursery', 'cindynow-cozy'),
+            'title' => __('Quilted Insulated Wide-Neck Baby Bottle Sleeve', 'cindynow-cozy'),
+            'desc'  => __('Thermal foil-lined cotton quilted bottle cover with a clear side scale window, drawstring top, and cushioned anti-drop protection for wide-neck glass bottles.', 'cindynow-cozy'),
+            'tags'  => array(__('Scale Window', 'cindynow-cozy'), __('Thermal Foil', 'cindynow-cozy'), __('Anti-Drop', 'cindynow-cozy')),
+            'price' => '$14.90',
+            'image' => $bottle_img,
+        ),
+        array(
+            'badge' => '',
+            'cat'   => __('Home Decor', 'cindynow-cozy'),
+            'title' => __('Hand-Poured Ceramic Scented Candle', 'cindynow-cozy'),
+            'desc'  => __('Clean-burning natural soy wax candle in a speckled matte cream ceramic jar with notes of warm vanilla, white cedar, and sunlit linen.', 'cindynow-cozy'),
+            'tags'  => array(__('100% Soy Wax', 'cindynow-cozy'), __('40h Burn', 'cindynow-cozy')),
+            'price' => '$18.50',
+            'image' => $candle_img,
+        ),
+        array(
+            'badge' => '',
+            'cat'   => __('Cozy Storage', 'cindynow-cozy'),
+            'title' => __('Woven Cotton Rope Storage Basket', 'cindynow-cozy'),
+            'desc'  => __('Soft two-tone cream and oatmeal cotton rope organizer ideal for nursery tables, rolled towels, bottles, and everyday bedside essentials.', 'cindynow-cozy'),
+            'tags'  => array(__('Soft Cotton', 'cindynow-cozy'), __('Nursery Friendly', 'cindynow-cozy')),
+            'price' => '$15.50',
+            'image' => $basket_img,
+        ),
+    );
+
+    ob_start();
+    ?>
+    <div class="cozy-wrap">
+        <div class="cozy-demo-grid">
+            <?php foreach ($items as $item) : ?>
+                <article class="cozy-demo-card">
+                    <div class="cozy-demo-media">
+                        <?php if ($item['badge'] !== '') : ?>
+                            <span class="cozy-demo-badge"><?php echo esc_html($item['badge']); ?></span>
+                        <?php endif; ?>
+                        <img src="<?php echo esc_url($item['image']); ?>" alt="<?php echo esc_attr($item['title']); ?>" />
+                    </div>
+                    <div class="cozy-demo-body">
+                        <span class="cozy-demo-cat"><?php echo esc_html($item['cat']); ?></span>
+                        <h3><?php echo esc_html($item['title']); ?></h3>
+                        <p class="cozy-demo-desc"><?php echo esc_html($item['desc']); ?></p>
+                        <div class="cozy-demo-tags">
+                            <?php foreach ($item['tags'] as $tag) : ?>
+                                <span><?php echo esc_html($tag); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                        <div class="cozy-demo-foot">
+                            <span class="cozy-demo-price"><?php echo esc_html($item['price']); ?></span>
+                            <a class="cozy-btn" href="<?php echo esc_url($shop_url); ?>"><?php echo esc_html__('View Product', 'cindynow-cozy'); ?></a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <?php if ($admin_notice_url !== '' && $admin_notice_cta !== '') : ?>
+            <div class="cozy-demo-admin-hint">
+                <span><?php echo esc_html__('Demo preview shown above — once you publish WooCommerce products, they will replace these sample cards automatically.', 'cindynow-cozy'); ?></span>
+                <a href="<?php echo esc_url($admin_notice_url); ?>"><?php echo esc_html($admin_notice_cta); ?> &rarr;</a>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+/**
+ * Shortcode [cozy_featured_products]: renders live WooCommerce products when published,
+ * or falls back to curated cozy demo product cards on fresh installs.
  */
 add_shortcode('cozy_featured_products', function ($atts) {
     $atts = shortcode_atts(array(
@@ -249,34 +329,12 @@ add_shortcode('cozy_featured_products', function ($atts) {
             ));
         }
 
-        ob_start();
-        ?>
-        <div class="cozy-empty-shop-card">
-            <h3><?php echo esc_html__('Your featured products will appear here', 'cindynow-cozy'); ?></h3>
-            <p><?php echo esc_html__('Publish products in WooCommerce → Products and they will automatically display in this 3-column cozy showcase.', 'cindynow-cozy'); ?></p>
-            <?php if (current_user_can('edit_products')) : ?>
-                <a class="cozy-btn" href="<?php echo esc_url(admin_url('post-new.php?post_type=product')); ?>">
-                    <?php echo esc_html__('Add Your First Product', 'cindynow-cozy'); ?>
-                </a>
-            <?php endif; ?>
-        </div>
-        <?php
-        return ob_get_clean();
+        $url = current_user_can('edit_products') ? admin_url('post-new.php?post_type=product') : '';
+        return cozy_home_render_demo_products_grid($url, __('Add Your First Product', 'cindynow-cozy'));
     }
 
-    ob_start();
-    ?>
-    <div class="cozy-empty-shop-card">
-        <h3><?php echo esc_html__('Ready for your online store', 'cindynow-cozy'); ?></h3>
-        <p><?php echo esc_html__('Install and activate the free WooCommerce plugin to display your products, shopping cart, and checkout right in this section.', 'cindynow-cozy'); ?></p>
-        <?php if (current_user_can('install_plugins')) : ?>
-            <a class="cozy-btn" href="<?php echo esc_url(admin_url('plugin-install.php?s=woocommerce&tab=search&type=term')); ?>">
-                <?php echo esc_html__('Install WooCommerce', 'cindynow-cozy'); ?>
-            </a>
-        <?php endif; ?>
-    </div>
-    <?php
-    return ob_get_clean();
+    $url = current_user_can('install_plugins') ? admin_url('plugin-install.php?s=woocommerce&tab=search&type=term') : '';
+    return cozy_home_render_demo_products_grid($url, __('Install WooCommerce', 'cindynow-cozy'));
 });
 
 /**

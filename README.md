@@ -1,6 +1,6 @@
 # Cozy Home Storefront — 温馨家居风 WordPress 独立主题 & 三语插件
 
-一套面向家居小物、礼品与生活方式独立站的 **WordPress 通用独立块主题（v2.0.0）**，以及配套的 **轻量三语切换独立插件（英文 EN / 西班牙语 ES / 简体中文）**。
+一套面向家居小物、礼品与生活方式独立站的 **WordPress 通用独立块主题（v2.1.0）**，以及配套的 **轻量三语切换独立插件（英文 EN / 西班牙语 ES / 简体中文）**。
 
 ![Cozy Home Storefront 主题预览](theme/cindynow-cozy/screenshot.png)
 
@@ -11,7 +11,7 @@
 ### 1. 通用独立块主题（`theme/cindynow-cozy/`）
 - **100% 独立运行，无需父主题**：可直接上传安装到任意 WordPress 6.4+ 站点并一键启用。
 - **温馨暖调设计系统**：内置暖奶油、燕麦、陶土橘、胡桃棕、鼠尾草绿配色方案，以及 `Fraunces` + `Plus Jakarta Sans` 字体排版。
-- **开箱即用的完整首页与 9 个区块样板**：内置首屏海报、四项信任保障条、四格分类展示、精选商品区、品牌故事、常见问题折叠（FAQ）、底部行动号召横幅与四栏动态页脚，并自带示范高清配图。
+- **开箱即用的完整首页与 10 个区块样板**：内置首屏海报、四项信任保障条、四格分类展示（含母婴好物）、3 列示范商品卡片（含宽口径奶瓶保温防摔套）、精选商品区、品牌故事、常见问题折叠（FAQ）、底部行动号召横幅与四栏动态页脚，并自带无水印高清示范配图。
 - **深度适配 WooCommerce**：平衡 3 列商品网格、迷你购物车抽屉、购物车/结账页暖调美化、商品相册放大镜/灯箱/轮播，以及后台可视化自定义的 **商品买家保障条**；未安装 WooCommerce 时也会自动展示友好的引导卡片，绝不报错或露出乱码。
 - **完整整站页面模板**：涵盖首页（`home`）、文章列表（`index`）、单篇文章（`single`）、标准页面（`page`）、全宽无标题页（`page-no-title`）、分类归档（`archive`）、搜索结果（`search`）与 404 页面。
 
@@ -30,20 +30,20 @@
 ```text
 .
 ├── theme/
-│   └── cindynow-cozy/              # Cozy Home Storefront 独立块主题源码（v2.0.0）
+│   └── cindynow-cozy/              # Cozy Home Storefront 独立块主题源码（v2.1.0）
 │       ├── screenshot.png          # 1200×900 主题封面预览图
 │       ├── style.css               # 整站及 WooCommerce / 移动端样式
 │       ├── theme.json              # 全局配色、字号阶梯、字体与模板注册
 │       ├── functions.php           # 主题初始化、区块样板分类、Customizer 保障设置与短代码
 │       ├── parts/                  # 通用页头（header.html）与动态页脚（footer.html）
 │       ├── templates/              # home / index / page / page-no-title / single / archive / search / 404
-│       ├── patterns/               # 9 个可复用可视化区块样板
+│       ├── patterns/               # 10 个可复用可视化区块样板（含宽口径奶瓶保温防摔套示范商品区）
 │       ├── assets/images/          # 内置示范高清配图
 │       └── readme.txt              # WordPress 标准主题说明文档
 └── plugins/
-    └── cindynow-multilang/         # Cozy Multi-Language 通用三语插件源码（v2.0.0）
+    └── cindynow-multilang/         # Cozy Multi-Language 通用三语插件源码（v2.1.0）
         ├── cindynow-multilang.php  # 插件主程序与后台自定义短语设置页
-        ├── includes/translations.php # 内置三语词典（已完整对齐独立主题 v2.0.0）
+        ├── includes/translations.php # 内置三语词典（已完整对齐独立主题 v2.1.0）
         ├── assets/switcher.css     # 地球仪语言切换器样式
         └── readme.txt              # WordPress 标准插件说明文档
 ```
